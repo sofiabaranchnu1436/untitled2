@@ -14,4 +14,7 @@ add_executable(untitled2 main.cpp
         Person.cpp
         Person.h
         PremiumReader.cpp
-        PremiumReader.h)
+        PremiumReader.h
+        IDisplayable.cpp
+        IDisplayable.h
+)

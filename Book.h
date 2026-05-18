@@ -3,7 +3,10 @@
 #include <string>
 #include <iostream>
 
-class Book {
+#include "IDisplayable.h"
+
+
+class Book : public IDisplayable {
 private:
     std:: string title;
     std:: string author;
@@ -16,9 +19,12 @@ public:
     Book(const Book &other);
     Book(Book &&other) noexcept;
     virtual ~Book();
-    void display();
+
     friend std::ostream &operator<<(std::ostream &os, const Book &book);
     friend std::istream &operator>>(std::istream &is, Book &book);
+
+    void display() const override;
+    std::string getInfo() const override;
 
 };
 

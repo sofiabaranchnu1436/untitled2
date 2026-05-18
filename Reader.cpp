@@ -43,9 +43,14 @@ Reader::~Reader() {
     std::cout << "Reader destroyed with name's: " << name << std::endl;
     delete data;
 }
+
 void Reader::display() const {
-    std::cout << "Reader: " << name << " (" << (data ? std::to_string(*data) : " no data") << ")\n";
-    std::cout << "Reader displayed with name's: " << name << ". Number card: " << numbercard << std::endl;
+        std::cout << "Reader: " << name << std::endl <<" | Card: " << numbercard << std::endl <<" | Data: " << (data ? std::to_string(*data) : "no data") << std::endl;
+
+}
+
+std::string Reader::getInfo() const {
+    return "Reader[" + name + ", card=" + numbercard + "]";
 }
 
 void Reader::setName(std::string name) {
@@ -57,5 +62,6 @@ int Reader::compareObjects(const Reader &other) {
         std::cout << "Objects are equal" << std::endl;
         return 1;
     }
+
     return 0;
 }

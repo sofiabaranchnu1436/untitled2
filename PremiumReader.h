@@ -1,7 +1,7 @@
 #ifndef PREMIUMREADER_H
 #define PREMIUMREADER_H
 #include "Reader.h"
-class PremiumReader : public Reader {
+class PremiumReader final : public Reader {
 private:
     int bonusPoints;
 public:
@@ -9,6 +9,7 @@ public:
     ~PremiumReader() override;
 
     void display() const override;
+    std::string getInfo() const override;
 };
 
 #endif // PREMIUMREADER_H

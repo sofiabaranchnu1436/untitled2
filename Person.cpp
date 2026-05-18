@@ -1,5 +1,4 @@
 #include "Person.h"
-
 #include <iostream>
 #include <ostream>
 
@@ -9,4 +8,7 @@ Person::Person(std::string n):name(n) {
 
 Person::~Person() {
     std::cout << "Person destructor: " << name << std::endl;
+}
+void Person::display() const {
+    std::cout << "Person: " << name << std::endl;
 }

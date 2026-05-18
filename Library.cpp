@@ -8,6 +8,8 @@ Library::Library(std::string type, std::string shelves, int count, std::string g
     Count++;
 }
 
+int Library::getCount() { return Count; }
+
 Library::Library() : Library("", "", 0, "", Book()) {}
 
 Library::~Library() {}

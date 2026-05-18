@@ -17,6 +17,7 @@ protected:
 
 public:
     static int Count;
+    static int getCount();
     Library(std::string type, std::string shelves, int count, std::string genre, const Book& featured);
     Library();
     ~Library();

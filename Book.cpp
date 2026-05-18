@@ -13,15 +13,20 @@ Book::Book(const Book &other) : title(other.title), author(other.author), book_i
 Book::Book(Book &&other) noexcept
     : title(std::move(other.title)), author(std::move(other.author)), book_id(other.book_id) {
     other.book_id = 0;
-    std::cout << "Book \"" << title << "\" move created" << std::endl;
+    std::cout << "Book " << title << " move created" << std::endl;
 }
 
-void Book::display() {
-    std::cout << title << " by " << author << std::endl;
+void Book::display() const {
+    std::cout << "Book: " << title << " by " << author << std::endl <<" (ID: " << book_id << ")" << std::endl;
 }
+
+std::string Book::getInfo() const {
+    return "Book[" + title + ", " + author + "]";
+}
+
 
 std::ostream &operator<<(std::ostream &os, const Book &book) {
-    os << "Book: \"" << book.title << "\", Author: " << book.author << ", ID: " << book.book_id << std::endl;
+    os << "Book: \"" << book.title << std::endl <<", Author: " << book.author << ", ID: " << book.book_id << std::endl;
     return os;
 }
 

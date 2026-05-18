@@ -15,3 +15,7 @@ void PremiumReader::display() const {
     Reader::display();
     std::cout << "Bonus Points: " << bonusPoints << std::endl;
 }
+
+std::string PremiumReader::getInfo() const {
+    return "PremiumReader[" + name + ", bonus=" + std::to_string(bonusPoints) + "]";
+}

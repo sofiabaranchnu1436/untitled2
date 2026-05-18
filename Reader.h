@@ -9,18 +9,24 @@ private:
     int* data;
     std::string numbercard;
 public:
-    // Конструктори як у тебе
+
     Reader(std::string name, std::string numbercard);
     Reader(std::string numbercard);
 
     Reader(const Reader& other);
     Reader& operator=(const Reader &other);
     Reader(Reader&& other) noexcept;
-    ~Reader();
 
-    void display() const;
+
+    void display() const override;
     void setName(std::string name);
-    int compareObjects(const Reader &other);
+    int compareObjects(const Reader& other);
+
+    ~Reader() override;
+
+    std::string getInfo() const override;
+
+
 };
 
 #endif // READER_H
